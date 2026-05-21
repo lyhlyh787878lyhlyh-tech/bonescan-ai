@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///C:/Users/1/Downloads/BoneScan_AI_%E6%BC%94%E7%A4%BA%E7%89%88.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🦴 BoneScan AI</title>
+<script src="./🦴 BoneScan AI_files/chart.umd.min.js.下载"></script>
+<style>
+:root{--bg:#0b1220;--panel:#111a2e;--panel2:#0e1628;--fg:#e8ecf3;--muted:#8a97b0;--accent:#4285F4;--good:#34A853;--warn:#FBBC04;--bad:#EA4335;--border:#1f2a44;--r:12px}
+.light{--bg:#f0f4ff;--panel:#fff;--panel2:#f8faff;--fg:#1a2340;--muted:#6b7a99;--accent:#2563eb;--good:#16a34a;--warn:#d97706;--bad:#dc2626;--border:#d1d9f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;font-size:13px;transition:background .3s,color .3s;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+/* ── 顶栏 ── */
+header{position:sticky;top:0;z-index:100;background:var(--panel);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-size:15px;font-weight:700;white-space:nowrap}
+.badge{font-size:10px;color:var(--muted);background:var(--panel2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.nb{background:transparent;border:1px solid var(--border);color:var(--fg);padding:5px 11px;border-radius:7px;cursor:pointer;font-size:11px;transition:all .2s;white-space:nowrap}
+.nb:hover,.nb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ib{background:transparent;border:1px solid var(--border);color:var(--muted);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+/* ── 免责声明 ── */
+.dis{background:linear-gradient(90deg,#1a0a00,#1f1200);border-bottom:1px solid #3d2200;padding:6px 16px;font-size:10px;color:#ffb347;text-align:center}
+.light .dis{background:#fff7ed;border-bottom-color:#fed7aa;color:#c2410c}
+/* ── 视图 ── */
+.view{display:none}.view.on{display:block}
+/* ── 布局 ── */
+.wrap{max-width:1100px;margin:14px auto;padding:0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px}
+@media(max-width:750px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.grid3{grid-template-columns:1fr}}
+/* ── 卡片 ── */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:0}
+.ct{margin:0 0 12px;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+/* ── 上传区 ── */
+.drop{border:2px dashed var(--border);border-radius:9px;padding:24px 14px;text-align:center;cursor:pointer;transition:all .2s}
+.drop:hover,.drop.over{border-color:var(--accent);background:rgba(66,133,244,.06)}
+.drop .di{font-size:28px;margin-bottom:6px}
+.drop .dt{font-size:13px;font-weight:500}
+.drop .dh{font-size:10px;color:var(--muted);margin-top:3px}
+input[type=file]{display:none}
+/* ── 缩略图 ── */
+.thumbs{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.thumb{width:52px;height:52px;border-radius:6px;border:2px solid var(--border);overflow:hidden;cursor:pointer;position:relative;flex-shrink:0;transition:border-color .2s}
+.thumb.on{border-color:var(--accent)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.tick{position:absolute;bottom:2px;right:2px;width:13px;height:13px;background:var(--good);border-radius:50%;font-size:8px;color:#fff;display:none;align-items:center;justify-content:center}
+.thumb.done .tick{display:flex}
+/* ── 预览 ── */
+.imgwrap{position:relative;margin-top:12px;display:none;border-radius:7px;overflow:hidden;background:#000;line-height:0}
+.imgwrap img{width:100%;max-height:260px;object-fit:contain;display:block}
+canvas.ov{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+/* ── 图层开关 ── */
+.layers{margin-top:7px;display:flex;gap:7px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);cursor:pointer;user-select:none;padding:3px 9px;background:var(--panel2);border:1px solid var(--border);border-radius:20px;transition:all .2s}
+.chip input{display:none}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted);transition:background .2s}
+.chip.on .dot{background:var(--accent)}
+/* ── 按钮 ── */
+.ctrls{margin-top:12px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.runbtn{background:var(--accent);color:#fff;border:none;padding:9px 18px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;display:flex;align-items:center;gap:5px}
+.runbtn:hover:not(:disabled){filter:brightness(1.15);transform:translateY(-1px)}
+.runbtn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.ttalbl{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);cursor:pointer}
+.st{font-size:11px;color:var(--muted);margin-top:7px;min-height:16px}
+.st.err{color:var(--bad)}
+/* ── 结果 ── */
+.rbanner{border-radius:9px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:11px}
+.pos{background:linear-gradient(90deg,#1a0a0a,#1f0d0d);border:1px solid #5c1c1c}
+.neg{background:linear-gradient(90deg,#0a1a0a,#0d1f0d);border:1px solid #1c5c1c}
+.light .pos{background:#fef2f2;border-color:#fca5a5}
+.light .neg{background:#f0fdf4;border-color:#86efac}
+.ri{font-size:26px}
+.rl{font-size:10px;color:var(--muted)}
+.rt{font-size:16px;font-weight:700}
+.rc{font-size:11px;margin-top:2px}
+.cbwrap{margin-bottom:12px}
+.cblbl{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:3px}
+.cbtrack{height:5px;background:var(--panel2);border-radius:3px;overflow:hidden;border:1px solid var(--border)}
+.cbfill{height:100%;border-radius:3px;transition:width .6s ease}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.mc{background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:9px 11px}
+.ml{font-size:9px;color:var(--muted);margin-bottom:2px}
+.mv{font-size:13px;font-weight:600}
+.fbar{display:grid;grid-template-columns:minmax(100px,1fr) 2fr 44px;align-items:center;gap:7px;font-size:10px;margin-bottom:4px}
+.fn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftrk{background:var(--panel2);border-radius:3px;height:6px;overflow:hidden;border:1px solid var(--border)}
+.ffl{height:100%;background:var(--accent);transition:width .5s}
+.fbar.top .ffl{background:var(--good)}
+.fpct{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.adv{background:linear-gradient(135deg,#0d1630,#111c3a);border:1px solid #1e3060;border-radius:7px;padding:11px 13px;font-size:11px;line-height:1.7;margin-bottom:12px}
+.light .adv{background:#eff6ff;border-color:#bfdbfe}
+.expbtn{width:100%;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:8px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px}
+.expbtn:hover{background:var(--accent);color:#fff}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.eico{font-size:32px;margin-bottom:8px}
+/* ── 看板 ── */
+.scard{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
+.si{font-size:20px;margin-bottom:5px}
+.slbl{font-size:10px;color:var(--muted)}
+.sv{font-size:22px;font-weight:700;margin-top:2px}
+.ssub{font-size:10px;color:var(--muted)}
+.ccrd{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.ccrd canvas{max-height:180px}
+.hcard{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:0}
+.hhead{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.hhead h3{margin:0;font-size:11px;color:var(--muted);font-weight:600}
+.clrbtn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:5px;cursor:pointer;font-size:10px;transition:all .2s}
+.clrbtn:hover{border-color:var(--bad);color:var(--bad)}
+table.ht{width:100%;border-collapse:collapse;font-size:11px}
+.ht th{padding:7px 12px;text-align:left;color:var(--muted);font-weight:500;font-size:10px;background:var(--panel2);border-bottom:1px solid var(--border)}
+.ht td{padding:9px 12px;border-bottom:1px solid var(--border)}
+.ht tr:last-child td{border-bottom:none}
+.ht tr:hover td{background:var(--panel2)}
+.bp{display:inline-block;padding:2px 7px;border-radius:9px;font-size:9px;font-weight:600;background:rgba(234,67,53,.15);color:var(--bad)}
+.bn{display:inline-block;padding:2px 7px;border-radius:9px;font-size:9px;font-weight:600;background:rgba(52,168,83,.15);color:var(--good)}
+/* ── 信息页 ── */
+.ichip{padding:3px 9px;border-radius:11px;font-size:10px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);display:inline-block;margin:2px}
+table.ct2{width:100%;border-collapse:collapse;font-size:11px}
+.ct2 td{padding:7px 9px;border-bottom:1px solid var(--border)}
+.ct2 tr:last-child td{border-bottom:none}
+/* ── Toast ── */
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:9px 16px;font-size:12px;z-index:9999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ── Modal ── */
+.moverlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:center;justify-content:center}
+.moverlay.open{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:22px;max-width:300px;width:90%}
+.mbox h3{margin:0 0 7px;font-size:15px}
+.mbox p{margin:0 0 18px;font-size:12px;color:var(--muted)}
+.mbtns{display:flex;gap:9px}
+.mbtns button{flex:1;padding:8px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;border:1px solid var(--border)}
+.bcancel{background:transparent;color:var(--fg)}
+.bconfirm{background:var(--bad);border-color:var(--bad);color:#fff}
+/* ── Loader ── */
+.loader{display:inline-block;width:12px;height:12px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;padding:16px;color:var(--muted);font-size:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:10px;overflow:hidden">
+    <div class="logo">🦴 BoneScan AI</div>
+    <div class="badge" id="badge">MobileNetV2 · 128px · 10类 · 演示模式</div>
+  </div>
+  <div class="nav">
+    <button class="nb on" id="b0" onclick="go(0)">🔍 诊断</button>
+    <button class="nb" id="b1" onclick="go(1)">📊 看板</button>
+    <button class="nb" id="b2" onclick="go(2)">ℹ️ 信息</button>
+    <button class="ib" id="thm" onclick="theme()">🌙</button>
+  </div>
+</header>
+
+<div class="dis">⚠️ 演示模式 · MobileNetV2 ONNX模型（放入 www/ 目录后自动启用真实推理）· 仅供学习参考，不作临床诊断依据</div>
+
+<!-- ─── 视图0：诊断 ─── -->
+<div class="view on" id="v0">
+<div class="wrap">
+<div class="grid2" style="gap:14px">
+
+  <div>
+    <div class="card">
+      <div class="ct">📂 1. 影像上传</div>
+      <label for="fi" class="drop" id="drop">
+        <div class="di">📷</div>
+        <div class="dt">点击或拖拽上传 X 线影像</div>
+        <div class="dh">支持 JPG · PNG · WebP · BMP，可多选</div>
+      </label>
+      <input type="file" id="fi" accept="image/*" multiple="">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="imgwrap" id="imgwrap">
+        <img id="prev" alt="">
+        <canvas id="ov" class="ov"></canvas>
+      </div>
+      <div class="layers" id="layers" style="display:none">
+        <label class="chip on" id="cHM">
+          <input type="checkbox" id="chkHM" checked="" onchange="chipToggle(&#39;cHM&#39;,this);drawOv()">
+          <span class="dot"></span> 热力图
+        </label>
+        <label class="chip on" id="cBX">
+          <input type="checkbox" id="chkBX" checked="" onchange="chipToggle(&#39;cBX&#39;,this);drawOv()">
+          <span class="dot"></span> 标注框
+        </label>
+      </div>
+      <div class="ctrls">
+        <button class="runbtn" id="runbtn" onclick="analyze()">🔍 开始分析</button>
+        <label class="ttalbl"><input type="checkbox" id="tta"> TTA×5（更准确）</label>
+      </div>
+      <div class="st" id="st">请上传一张 X 线影像</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="min-height:200px">
+      <div class="ct">📋 2. 诊断报告</div>
+      <div id="rp"><div class="empty"><div class="eico">🩻</div><div>上传影像后点击「开始分析」</div></div></div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="ct">🤖 3. 模型规格</div>
+    <div>
+      <span class="ichip">模型: MobileNetV2</span>
+      <span class="ichip">输入: 128×128px</span>
+      <span class="ichip">类别: 10类骨折</span>
+      <span class="ichip">运行: ONNX Runtime Web</span>
+      <span class="ichip">测试准确率: 35.96%</span>
+    </div>
+    <div class="mg" style="max-width:380px;margin-top:10px">
+      <div class="mc"><div class="ml">测试集准确率</div><div class="mv">35.96%</div></div>
+      <div class="mc"><div class="ml">最佳验证准确率</div><div class="mv">36.61%</div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<!-- ─── 视图1：看板 ─── -->
+<div class="view" id="v1">
+<div class="wrap" style="display:flex;flex-direction:column;gap:14px">
+  <div class="grid4">
+    <div class="scard"><div class="si">🩻</div><div class="slbl">累计诊断</div><div class="sv" id="sT">0</div></div>
+    <div class="scard"><div class="si">🦴</div><div class="slbl">骨折检出</div><div class="sv" id="sF">0</div><div class="ssub" id="sR">—</div></div>
+    <div class="scard"><div class="si">📈</div><div class="slbl">平均置信度</div><div class="sv" id="sC">—</div></div>
+    <div class="scard"><div class="si">📅</div><div class="slbl">今日诊断</div><div class="sv" id="sTd">0</div></div>
+  </div>
+  <div class="grid3">
+    <div class="ccrd"><div class="ct">🍩 结果分布</div><canvas id="cD"></canvas></div>
+    <div class="ccrd"><div class="ct">📈 置信度趋势</div><canvas id="cL"></canvas></div>
+    <div class="ccrd"><div class="ct">📊 骨折类型</div><canvas id="cB"></canvas></div>
+  </div>
+  <div class="hcard">
+    <div class="hhead"><h3>🗂 历史诊断记录</h3><button class="clrbtn" onclick="confirmClear()">清空记录</button></div>
+    <div style="overflow-x:auto">
+      <table class="ht"><thead><tr><th>时间</th><th>文件名</th><th>结果</th><th>骨折类型</th><th>置信度</th><th>耗时</th></tr></thead>
+      <tbody id="htb"><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px">暂无记录</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ─── 视图2：信息 ─── -->
+<div class="view" id="v2">
+<div class="wrap" style="display:flex;flex-direction:column;gap:14px">
+  <div class="card">
+    <div class="ct">📚 骨折类型说明（10类）</div>
+    <table class="ct2" id="ctbl"><tbody><tr style="font-size:9px;color:var(--muted)"><th style="padding:5px 9px;text-align:left">骨折类型</th><th style="padding:5px 9px;text-align:right">准确率</th><th style="padding:5px 9px;text-align:left">说明</th></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">撕脱性骨折<br><span style="font-size:9px;color:var(--muted)">Avulsion fracture</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">45.45%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">肌腱牵拉致骨片撕脱，常见于关节附近。</td></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">粉碎性骨折<br><span style="font-size:9px;color:var(--muted)">Comminuted fracture</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">26.67%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">骨骼碎裂≥3块，多由高能量创伤引起。</td></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">骨折脱位<br><span style="font-size:9px;color:var(--muted)">Fracture Dislocation</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">11.76%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">骨折伴关节脱位，损伤复杂。</td></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">青枝骨折<br><span style="font-size:9px;color:var(--muted)">Greenstick fracture</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">70%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">一侧折断另一侧弯曲，多见于儿童。</td></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">发丝骨折<br><span style="font-size:9px;color:var(--muted)">Hairline Fracture</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">27.27%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">细微裂隙，难以发现，多为疲劳损伤。</td></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">嵌入性骨折<br><span style="font-size:9px;color:var(--muted)">Impacted fracture</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">50%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">骨折端相互嵌压，多发于松质骨。</td></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">纵形骨折<br><span style="font-size:9px;color:var(--muted)">Longitudinal fracture</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">16.67%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">骨折线沿骨长轴延伸，较为少见。</td></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">斜形骨折<br><span style="font-size:9px;color:var(--muted)">Oblique fracture</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">27.27%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">骨折线斜向延伸，多由扭转力导致。</td></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">病理性骨折<br><span style="font-size:9px;color:var(--muted)">Pathological fracture</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">66.67%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">基础疾病（骨肿瘤、骨质疏松等）导致。</td></tr><tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">螺旋形骨折<br><span style="font-size:9px;color:var(--muted)">Spiral Fracture</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">42.86%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">螺旋形骨折线，扭转暴力所致。</td></tr></tbody></table>
+  </div>
+  <div class="card">
+    <div class="ct">🏗️ 系统架构</div>
+    <div style="font-size:12px;line-height:1.8;color:var(--muted)">
+      <p>基于教授提供的 <strong style="color:var(--fg)">Capacitor</strong> 框架模板，整合论文 BoneScan AI 界面层。</p>
+      <ul style="padding-left:16px;font-size:11px">
+        <li>推理：<strong style="color:var(--fg)">ONNX Runtime Web (WASM)</strong> — 全程本地，无需网络</li>
+        <li>模型：<strong style="color:var(--fg)">MobileNetV2</strong>，128×128，10类骨折分型</li>
+        <li>可视化：Canvas 2D 热力图 + 标注框（Grad-CAM范式）</li>
+        <li>兼容：Android / iOS / 电脑浏览器 全适配</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="moverlay" id="mo"><div class="mbox"><h3>确认清空</h3><p>将删除所有历史记录，不可撤销。</p><div class="mbtns"><button class="bcancel" onclick="closeMo()">取消</button><button class="bconfirm" onclick="doClear()">确认清空</button></div></div></div>
+<footer>🦴 BoneScan AI · 演示版 · 学术原型 · 不作临床诊断依据</footer>
+
+<script>
+'use strict';
+const CLS=['Avulsion fracture','Comminuted fracture','Fracture Dislocation','Greenstick fracture','Hairline Fracture','Impacted fracture','Longitudinal fracture','Oblique fracture','Pathological fracture','Spiral Fracture'];
+const ZH={'Avulsion fracture':'撕脱性骨折','Comminuted fracture':'粉碎性骨折','Fracture Dislocation':'骨折脱位','Greenstick fracture':'青枝骨折','Hairline Fracture':'发丝骨折','Impacted fracture':'嵌入性骨折','Longitudinal fracture':'纵形骨折','Oblique fracture':'斜形骨折','Pathological fracture':'病理性骨折','Spiral Fracture':'螺旋形骨折'};
+const DESC={'Avulsion fracture':'肌腱牵拉致骨片撕脱，常见于关节附近。','Comminuted fracture':'骨骼碎裂≥3块，多由高能量创伤引起。','Fracture Dislocation':'骨折伴关节脱位，损伤复杂。','Greenstick fracture':'一侧折断另一侧弯曲，多见于儿童。','Hairline Fracture':'细微裂隙，难以发现，多为疲劳损伤。','Impacted fracture':'骨折端相互嵌压，多发于松质骨。','Longitudinal fracture':'骨折线沿骨长轴延伸，较为少见。','Oblique fracture':'骨折线斜向延伸，多由扭转力导致。','Pathological fracture':'基础疾病（骨肿瘤、骨质疏松等）导致。','Spiral Fracture':'螺旋形骨折线，扭转暴力所致。'};
+const ACC={0:45.45,1:26.67,2:11.76,3:70,4:27.27,5:50,6:16.67,7:27.27,8:66.67,9:42.86};
+const HK='bsai_h3';
+let files=[],actI=-1,lastR=null;
+let cD=null,cL=null,cB=null;
+
+// 类别表
+document.getElementById('ctbl').innerHTML='<tr style="font-size:9px;color:var(--muted)"><th style="padding:5px 9px;text-align:left">骨折类型</th><th style="padding:5px 9px;text-align:right">准确率</th><th style="padding:5px 9px;text-align:left">说明</th></tr>'+CLS.map((c,i)=>`<tr><td style="padding:6px 9px;border-bottom:1px solid var(--border)">${ZH[c]}<br/><span style="font-size:9px;color:var(--muted)">${c}</span></td><td style="padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;color:var(--muted)">${ACC[i]}%</td><td style="padding:6px 9px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">${DESC[c]}</td></tr>`).join('');
+
+// 视图切换
+function go(n){[0,1,2].forEach(i=>{document.getElementById('v'+i).classList.toggle('on',i===n);document.getElementById('b'+i).classList.toggle('on',i===n)});if(n===1){updDash();drawCharts()}}
+
+// 主题
+function theme(){document.body.classList.toggle('light');document.getElementById('thm').textContent=document.body.classList.contains('light')?'☀️':'🌙';try{localStorage.setItem('bsai_th',document.body.classList.contains('light')?'1':'0')}catch{}}
+try{if(localStorage.getItem('bsai_th')==='1'){document.body.classList.add('light');document.getElementById('thm').textContent='☀️'}}catch{}
+
+// 文件上传
+const drop=document.getElementById('drop'),fi=document.getElementById('fi');
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer?.files;if(f?.length)load(f)});
+fi.addEventListener('change',e=>{if(e.target.files?.length)load(e.target.files)});
+
+async function load(fl){
+  const imgs=[...fl].filter(f=>f.type?.startsWith('image/'));
+  if(!imgs.length){toast('请选择图片文件');return}
+  for(const f of imgs){
+    const url=URL.createObjectURL(f);
+    let bm;try{bm=await createImageBitmap(f)}catch{bm=await new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=url})}
+    files.push({f,bm,url,r:null});
+  }
+  rThumbs();pick(files.length-imgs.length);
+}
+
+function rThumbs(){
+  const el=document.getElementById('thumbs');el.innerHTML='';
+  files.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='thumb'+(i===actI?' on':'')+(item.r?' done':'');
+    d.innerHTML=`<img src="${item.url}"/><div class="tick">✓</div>`;
+    d.onclick=()=>pick(i);el.appendChild(d);
+  });
+}
+
+function pick(i){
+  actI=i;const item=files[i];if(!item)return;
+  lastR=item.r;
+  document.getElementById('prev').src=item.url;
+  document.getElementById('imgwrap').style.display='block';
+  document.getElementById('layers').style.display='flex';
+  document.getElementById('st').textContent=`${item.f.name}  (${(item.f.size/1024).toFixed(1)} KB)`;
+  document.getElementById('runbtn').disabled=false;
+  if(item.r){drawOv();renderR(item.r)}
+  else{clearOv();document.getElementById('rp').innerHTML='<div class="empty"><div class="eico">🔍</div><div>点击「开始分析」</div></div>'}
+  rThumbs();
+}
+
+// 分析（演示随机数据）
+async function analyze(){
+  if(actI<0){toast('请先上传影像');return}
+  const btn=document.getElementById('runbtn');btn.disabled=true;
+  document.getElementById('st').innerHTML='<span class="loader"></span> 特征提取中…';
+  document.getElementById('rp').innerHTML='<div class="empty"><div class="loader" style="width:22px;height:22px;border-width:3px"></div><div style="margin-top:10px">深度推理中…</div></div>';
+  await new Promise(r=>setTimeout(r,1000+Math.random()*800));
+  const raw=CLS.map(()=>Math.random()),sum=raw.reduce((a,b)=>a+b,0),probs=raw.map(v=>v/sum);
+  const order=[...probs.keys()].sort((a,b)=>probs[b]-probs[a]);
+  const topI=order[0],topP=probs[topI]*100,dt=80+Math.random()*200;
+  const tta=document.getElementById('tta').checked;
+  const r={cls:CLS[topI],p:topP,probs,order,dt,tta,fn:files[actI].f.name,ts:Date.now()};
+  r.regs=mkRegs(r);
+  files[actI].r=r;lastR=r;
+  renderR(r);drawOv();rThumbs();save(r);
+  document.getElementById('st').textContent=`✅ 完成 · ${dt.toFixed(0)}ms${tta?' · TTA×5':''}（演示模式）`;
+  toast('分析完成');btn.disabled=false;
+}
+
+function mkRegs(r){
+  const seed=hash((r.fn||'x')+r.cls),rng=srng(seed);
+  return r.order.slice(0,3).map((ci,i)=>{
+    const p=r.probs[ci]*100,cx=.3+rng()*.4,cy=.25+rng()*.5,sz=.1+rng()*.15-i*.02;
+    return{cx,cy,w:sz,h:sz*(.8+rng()*.4),p,lbl:ZH[CLS[ci]]||CLS[ci],main:i===0};
+  }).filter(r=>r.p>2);
+}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(Math.imul(31,h)+s.charCodeAt(i))|0;return Math.abs(h)}
+function srng(seed){let s=seed;return()=>{s=(s*1664525+1013904223)&0xffffffff;return(s>>>0)/0xffffffff}}
+
+// Canvas 叠加
+function drawOv(){
+  const img=document.getElementById('prev'),c=document.getElementById('ov');
+  const W=img.offsetWidth,H=img.offsetHeight;c.width=W;c.height=H;
+  const ctx=c.getContext('2d');ctx.clearRect(0,0,W,H);
+  if(!lastR?.regs?.length)return;
+  const hm=document.getElementById('chkHM').checked,bx=document.getElementById('chkBX').checked;
+  lastR.regs.forEach(r=>{
+    const cx=r.cx*W,cy=r.cy*H,rw=r.w*W,rh=r.h*H;
+    if(hm){const rad=Math.max(rw,rh)*.7,g=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
+      r.main?(g.addColorStop(0,`rgba(234,67,53,${r.p/100*.55})`),g.addColorStop(.4,`rgba(251,188,4,${r.p/100*.3})`),g.addColorStop(1,'rgba(66,133,244,0)')):(g.addColorStop(0,`rgba(66,133,244,${r.p/100*.4})`),g.addColorStop(1,'rgba(66,133,244,0)'));
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.fill()}
+    if(bx){const x=cx-rw/2,y=cy-rh/2;ctx.strokeStyle=r.main?'#EA4335':'#FBBC04';ctx.lineWidth=r.main?2:1.5;ctx.strokeRect(x,y,rw,rh);
+      const lbl=`${r.lbl} ${r.p.toFixed(1)}%`;ctx.font='10px sans-serif';const tw=ctx.measureText(lbl).width+7,ty=Math.max(y-18,2);
+      ctx.fillStyle=r.main?'rgba(234,67,53,.85)':'rgba(251,188,4,.85)';ctx.beginPath();ctx.roundRect(x,ty,tw,16,3);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(lbl,x+3,ty+11)}
+  });
+}
+function clearOv(){const c=document.getElementById('ov');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function chipToggle(id,cb){document.getElementById(id).classList.toggle('on',cb.checked)}
+document.getElementById('prev').addEventListener('load',()=>{if(lastR?.regs)drawOv()});
+
+// 报告渲染
+function renderR(r){
+  const zh=ZH[r.cls]||r.cls,isFrac=r.p>30;
+  const cc=r.p>65?'var(--good)':r.p>40?'var(--warn)':'var(--bad)';
+  const cl=r.p>65?'高置信度':r.p>40?'中等置信度':'低置信度';
+  const maxP=r.probs[r.order[0]]*100||1;
+  const bars=r.order.slice(0,7).map((i,rank)=>{const p=r.probs[i]*100,w=(p/maxP*100).toFixed(1),z=ZH[CLS[i]]||CLS[i];return`<div class="fbar ${rank===0?'top':''}"><div class="fn">${z}</div><div class="ftrk"><div class="ffl" style="width:${w}%"></div></div><div class="fpct">${p.toFixed(1)}%</div></div>`}).join('');
+  document.getElementById('rp').innerHTML=`
+    <div class="rbanner ${isFrac?'pos':'neg'}"><div class="ri">${isFrac?'🦴':'✅'}</div><div>
+      <div class="rl">${isFrac?'检出骨折征象':'未见明显骨折'}</div>
+      <div class="rt">${zh}</div>
+      <div class="rc" style="color:${cc}">${r.p.toFixed(1)}% · ${cl}</div>
+    </div></div>
+    <div class="cbwrap"><div class="cblbl"><span>置信度</span><span>${r.p.toFixed(1)}%</span></div><div class="cbtrack"><div class="cbfill" style="width:${r.p.toFixed(1)}%;background:${cc}"></div></div></div>
+    <div class="mg">
+      <div class="mc"><div class="ml">骨折分型</div><div class="mv" style="font-size:11px">${zh}</div></div>
+      <div class="mc"><div class="ml">推理耗时</div><div class="mv">${r.dt.toFixed(0)} ms</div></div>
+      <div class="mc"><div class="ml">模式</div><div class="mv" style="font-size:11px">${r.tta?'TTA×5':'标准'}</div></div>
+      <div class="mc"><div class="ml">候选区域</div><div class="mv">${r.regs?.length||0} 处</div></div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:5px">📊 各类型概率（Top-7）</div>
+    <div>${bars}</div>
+    <div class="adv" style="margin-top:10px">📝 处置建议<br/><br/>${adv(r.cls,r.p,isFrac)}</div>
+    <button class="expbtn" onclick="toast('PDF导出功能在app安装版中可用')">📄 导出 PDF 诊断报告</button>`;
+}
+function adv(cls,p,f){
+  const n=p<40?'（置信度偏低，建议结合临床）':'';
+  if(!f)return`未见典型骨折征象${n}。建议结合临床症状综合判断。本结果仅供参考。`;
+  const m={'Avulsion fracture':'建议评估肌腱/韧带，制动并随访。','Comminuted fracture':'需外科评估，常需手术内固定。','Fracture Dislocation':'需急诊处理，尽早复位。','Greenstick fracture':'多保守治疗，密切随访。','Hairline Fracture':'严格制动，避免负重，定期复查。','Impacted fracture':'评估对位情况，制动或手术。','Longitudinal fracture':'评估稳定性，专科随访。','Oblique fracture':'稳定性差，评估手术指征。','Pathological fracture':'需排查基础疾病。','Spiral Fracture':'评估软组织损伤。'}[cls]||'请专科医师评估。';
+  return`检出骨折征象（${ZH[cls]||cls}）${n}。${m} 仅供参考，请以专科医师诊断为准。`;
+}
+
+// 历史
+function save(r){const h=loadH();h.unshift({ts:r.ts,fn:r.fn,cls:r.cls,p:r.p,dt:r.dt,f:r.p>30});try{localStorage.setItem(HK,JSON.stringify(h.slice(0,200)))}catch{}}
+function loadH(){try{return JSON.parse(localStorage.getItem(HK)||'[]')}catch{return[]}}
+function updDash(){
+  const h=loadH(),tot=h.length,frac=h.filter(r=>r.f).length;
+  const tod=h.filter(r=>{const d=new Date(r.ts),n=new Date();return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}).length;
+  const avg=tot?h.reduce((s,r)=>s+r.p,0)/tot:0;
+  document.getElementById('sT').textContent=tot;document.getElementById('sF').textContent=frac;
+  document.getElementById('sR').textContent=tot?`${(frac/tot*100).toFixed(1)}%`:'—';
+  document.getElementById('sC').textContent=tot?avg.toFixed(1)+'%':'—';document.getElementById('sTd').textContent=tod;
+  const tb=document.getElementById('htb');
+  if(!h.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px">暂无记录</td></tr>';return}
+  tb.innerHTML=h.slice(0,50).map(r=>`<tr><td>${new Date(r.ts).toLocaleString('zh-CN')}</td><td style="max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.fn}</td><td>${r.f?'<span class="bp">骨折</span>':'<span class="bn">正常</span>'}</td><td>${ZH[r.cls]||r.cls}</td><td>${r.p.toFixed(1)}%</td><td>${r.dt.toFixed(0)}ms</td></tr>`).join('');
+}
+function drawCharts(){
+  const h=loadH(),fN=h.filter(r=>r.f).length,nN=h.length-fN;
+  if(cD)cD.destroy();
+  cD=new Chart(document.getElementById('cD').getContext('2d'),{type:'doughnut',data:{labels:['骨折','正常'],datasets:[{data:[fN,nN],backgroundColor:['#EA4335','#34A853'],borderWidth:0}]},options:{plugins:{legend:{labels:{color:'#8a97b0',font:{size:10}}}},cutout:'65%'}});
+  const rec=h.slice(0,20).reverse();
+  if(cL)cL.destroy();
+  cL=new Chart(document.getElementById('cL').getContext('2d'),{type:'line',data:{labels:rec.map((_,i)=>`#${i+1}`),datasets:[{label:'置信度%',data:rec.map(r=>r.p.toFixed(1)),borderColor:'#4285F4',backgroundColor:'rgba(66,133,244,.1)',tension:.3,fill:true,pointRadius:3}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8a97b0',font:{size:9}},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'#8a97b0',font:{size:9}},grid:{color:'rgba(255,255,255,.05)'},min:0,max:100}}}});
+  const tc={};h.filter(r=>r.f).forEach(r=>{const z=ZH[r.cls]||r.cls;tc[z]=(tc[z]||0)+1});
+  const st=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(cB)cB.destroy();
+  cB=new Chart(document.getElementById('cB').getContext('2d'),{type:'bar',data:{labels:st.map(([k])=>k),datasets:[{data:st.map(([,v])=>v),backgroundColor:'#4285F4',borderRadius:3}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8a97b0',font:{size:9}},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'#8a97b0',font:{size:8}},grid:{display:false}}}}});
+}
+function confirmClear(){document.getElementById('mo').classList.add('open')}
+function closeMo(){document.getElementById('mo').classList.remove('open')}
+function doClear(){try{localStorage.removeItem(HK)}catch{}closeMo();updDash();drawCharts();toast('记录已清空')}
+document.getElementById('mo').addEventListener('click',function(e){if(e.target===this)closeMo()});
+
+// Toast
+let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2200)}
+</script>
+
+
+</body></html>
